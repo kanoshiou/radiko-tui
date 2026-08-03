@@ -113,65 +113,7 @@ jobs:
             radiko-macos-amd64
             radiko-macos-arm64
             checksums.txt
-          body: |
-            ## Radiko TUI ${{ steps.get_version.outputs.VERSION }}
-            
-            A Terminal User Interface (TUI) for streaming Radiko Japanese internet radio.
-            
-            ### ✨ Features
-            
-            - 🎵 Stream live Radiko radio stations
-            - 🗾 Support for all 47 Japanese prefectures
-            - 🖥️ Interactive terminal UI (TUI)
-            - 🌐 Server mode for HTTP streaming
-            - 🔊 Volume control with mute & precise adjustment
-            - 🔄 Auto-reconnect on stream failure
-            - 💾 Remembers last station, region, and settings
-            
-            ### 📦 Downloads
-            
-            Choose the version for your system:
-            
-            #### TUI Mode (with audio)
-            - **Windows (x64)**: `radiko-windows-amd64.exe`
-            - **Linux (x64)**: `radiko-linux-amd64`
-            - **macOS (Intel)**: `radiko-macos-amd64`
-            - **macOS (Apple Silicon)**: `radiko-macos-arm64`
-            
-            #### Server Mode Only (no audio dependencies)
-            - **Linux Server (x64)**: `radiko-linux-server-amd64` - For headless servers
-            
-            ### ⚠️ Requirements
-            
-            **ffmpeg is required** for audio decoding:
-            
-            - Windows: `choco install ffmpeg` or `winget install ffmpeg`
-            - Linux: `sudo apt install ffmpeg`
-            - macOS: `brew install ffmpeg`
-            
-            ### 🎮 Controls
-            
-            | Key | Action |
-            |-----|--------|
-            | ↑/↓ or k/j | Navigate stations |
-            | ←/→ or h/l | Switch regions |
-            | Enter/Space | Play station |
-            | +/- | Volume up/down |
-            | 0-9 | Set volume level (0=0%, 5=50%, 9=90%) |
-            | m | Toggle mute |
-            | r | Reconnect stream |
-            | Esc | Exit |
-            
-            ### 💾 Configuration
-            
-            Settings are saved automatically:
-            - **Windows**: `%APPDATA%\radiko-tui\config.json`
-            - **macOS**: `~/Library/Application Support/radiko-tui/config.json`
-            - **Linux**: `~/.config/radiko-tui/config.json`
-            
-            ### ✅ Checksums
-            
-            Verify file integrity after download by referring to `checksums.txt`
+          generate_release_notes: true
           draft: false
           prerelease: false
         env:
