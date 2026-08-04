@@ -44,7 +44,7 @@ func Auth(areaID string) string {
 }
 
 func auth1(deviceInfo model.RandomDeviceInfo) authInfo {
-	url := "https://radiko.jp/v2/api/auth1"
+	url := "https://api.radiko.jp/v2/api/auth1"
 	method := "GET"
 
 	client := &http.Client{}
@@ -59,7 +59,7 @@ func auth1(deviceInfo model.RandomDeviceInfo) authInfo {
 	req.Header.Add("x-radiko-device", deviceInfo.Device)
 	req.Header.Add("x-radiko-user", deviceInfo.UserID)
 	req.Header.Add("Accept", "*/*")
-	req.Header.Add("Host", "radiko.jp")
+	req.Header.Add("Host", "api.radiko.jp")
 	req.Header.Add("Connection", "keep-alive")
 
 	res, err := client.Do(req)
@@ -73,7 +73,7 @@ func auth1(deviceInfo model.RandomDeviceInfo) authInfo {
 }
 
 func auth2(auth authInfo, areaID string, deviceInfo model.RandomDeviceInfo) {
-	url := "https://radiko.jp/v2/api/auth2"
+	url := "https://api.radiko.jp/v2/api/auth2"
 	method := "GET"
 
 	client := &http.Client{}
@@ -103,7 +103,7 @@ func auth2(auth authInfo, areaID string, deviceInfo model.RandomDeviceInfo) {
 	req.Header.Add("x-radiko-partialkey", auth.partialKey)
 	req.Header.Add("x-radiko-user", deviceInfo.UserID)
 	req.Header.Add("Accept", "*/*")
-	req.Header.Add("Host", "radiko.jp")
+	req.Header.Add("Host", "api.radiko.jp")
 
 	res, err := client.Do(req)
 	if err != nil {
